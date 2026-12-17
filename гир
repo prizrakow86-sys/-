@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Garland 20 bulbs</title>
+<style>
+  html, body { margin:0; padding:0; background:transparent; overflow:hidden; width:1920px; height:1080px; }
+  .garland { display:flex; align-items:center; justify-content:center; gap:52px; padding:40px; }
+  .bulb { width:46px; height:64px; border-radius:23px 23px 28px 28px; background:#ffe9a8; box-shadow:0 0 18px 6px rgba(255,230,150,.85); transition:background .12s, box-shadow .12s; }
+  .bulb.on { background:#ff5b2e; box-shadow:0 0 34px 12px rgba(255,90,46,.95); }
+  .bulb.warm { background:#ffe9a8; box-shadow:0 0 22px 8px rgba(255,230,150,.9); }
+</style>
+</head>
+<body>
+<div class="garland" id="g"></div>
+<script>
+  const g = document.getElementById('g');
+  for (let i=0;i<20;i++){ const b=document.createElement('div'); b.className='bulb'; g.appendChild(b); }
+  const bulbs = [...document.querySelectorAll('.bulb')];
+  function step(){
+    bulbs.forEach(b=>{
+      const r=Math.random();
+      b.className = r<0.42 ? 'bulb on' : r<0.72 ? 'bulb warm' : 'bulb';
+    });
+    setTimeout(step, 380 + Math.random()*460);
+  }
+  step();
+</script>
+</body>
+</html>
